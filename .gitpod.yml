@@ -1,0 +1,19 @@
+# Gitpod workspace config
+image:
+  file: .gitpod.Dockerfile
+
+# On first start, Gitpod builds the image once (with Flex/Bison preinstalled).
+# Then we configure & build the project automatically.
+tasks:
+  - name: Configure & Build
+    init: |
+      cmake -S . -B build
+      cmake --build build -- -j
+    command: |
+      echo "Run ./build/minic and type an expression, e.g., 1 + 2 * (3 - 4)"
+
+vscode:
+  extensions:
+    - ms-vscode.cpptools
+    - ms-vscode.cmake-tools
+    - twxs.cmake
